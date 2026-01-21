@@ -29,6 +29,10 @@
     "**/*.css"
   ],
   "dependencies": {
+    "@base-ui/react": "^1.1.0",
+    "@remixicon/react": "^4.8.0",
+    "clsx": "^2.1.1",
+    "modern-normalize": "^3.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

@@ -1,0 +1,12 @@
+.button {
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background-color: dodgerblue;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    outline: none;
+}

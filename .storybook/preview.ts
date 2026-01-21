@@ -1,5 +1,7 @@
 import type { Preview } from "@storybook/react-vite";
 
+import "../lib/styles/core.css";
+
 const preview: Preview = {
   parameters: {
     controls: {

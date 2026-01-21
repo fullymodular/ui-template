@@ -4,11 +4,17 @@
     "dockerfile": "Dockerfile"
   },
   "forwardPorts": [
-    6006,
-    5173
+    6006
   ],
   "remoteUser": "node",
   "containerEnv": {
     "DEVCONTAINERS": "1"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode"
+      ]
+    }
   }
 }
