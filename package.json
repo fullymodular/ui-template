@@ -11,6 +11,23 @@
     "build-storybook": "storybook build",
     "format": "prettier --write ."
   },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*/index.d.ts",
+      "default": "./dist/components/*/index.js"
+    },
+    "./styles/core.css": "./dist/styles/core.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

@@ -3,10 +3,7 @@
     "context": "..",
     "dockerfile": "Dockerfile"
   },
-  "forwardPorts": [
-    6000,
-    5173
-  ],
+  "forwardPorts": [6000, 5173],
   "remoteUser": "node",
   "containerEnv": {
     "DEVCONTAINERS": "1"

@@ -12,10 +12,7 @@ import dts from "vite-plugin-dts";
 import { libInjectCss } from "vite-plugin-lib-inject-css";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-const dirname =
-  typeof __dirname !== "undefined"
-    ? __dirname
-    : path.dirname(fileURLToPath(import.meta.url));
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const IGNORE_STORIES = ["lib/**/*.stories.tsx", "lib/stories/**/*"];
 
@@ -42,19 +39,24 @@ export default defineConfig({
     assetsInlineLimit: 0,
     rollupOptions: {
       external: ["react", "react/jsx-runtime", "react-dom"],
-      input: glob
-        .sync(["lib/**/!(*.d).{ts,tsx}", "lib/styles/core.css"], {
-          ignore: IGNORE_STORIES,
-        })
-        .map((file) => path.resolve(__dirname, file)),
+      input: Object.fromEntries(
+        glob
+          .sync(["lib/**/!(*.d).{ts,tsx}", "lib/styles/*.css"], {
+            ignore: IGNORE_STORIES,
+          })
+          .map((file) => [
+            path.relative(
+              "lib",
+              file.substring(0, file.length - path.extname(file).length),
+            ),
+            path.resolve(__dirname, file),
+          ]),
+      ),
       output: {
         // for Next.js support
         // https://github.com/vitejs/vite/issues/1579
         intro: (chunk) => {
-          if (
-            chunk.fileName.startsWith("components") &&
-            chunk.fileName.endsWith("index.js")
-          ) {
+          if (chunk.facadeModuleId?.includes("/components/")) {
             return `"use client";`;
           }
           return "";
@@ -76,7 +78,7 @@ export default defineConfig({
           // The plugin will run tests for the stories defined in your Storybook config
           // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
           storybookTest({
-            configDir: path.join(dirname, ".storybook"),
+            configDir: path.join(__dirname, ".storybook"),
           }),
         ],
         test: {
